@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>我的技术博客</title>
+  <style>
+    .tag { padding: 5px 10px; background: #eee; margin: 5px; }
+    .post { margin: 20px 0; padding: 10px; border: 1px solid #eee; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">首页</a> | <a href="post.html">文章详情</a> | <a href="about.html">关于我</a>
+  </nav>
+  <h1>技术博客首页</h1>
+  <div id="tags"></div>
+  <div id="posts"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // 替换成你的Supabase信息
+    const supabase = supabase.createClient(
+      "https://pzmlldwgtszvzynsuwzq.supabase.co",
+      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB6bWxsZHdndHN6dnp5bnN1d3pxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM2Mzg2MTIsImV4cCI6MjA3OTIxNDYxMn0.WecjokFYpWXKXfQQnWsR58TUYtRm628pP-JnZsiFeI8"
+    );
+
+    // 加载标签
+    async function loadTags() {
+      const { data } = await supabase.from("tags").select("name");
+      document.getElementById("tags").innerHTML = data.map(t => `<span class="tag">${t.name}</span>`).join('');
+    }
+
+    // 加载文章
+    async function loadPosts() {
+      const { data } = await supabase.from("posts").select("title, content");
+      document.getElementById("posts").innerHTML = data.map(p => `<div class="post"><h3>${p.title}</h3><p>${p.content.slice(0, 100)}...</p></div>`).join('');
+    }
+
+    // 页面加载时执行
+    window.onload = () => { loadTags(); loadPosts(); };
+  </script>
+</body>
+</html>

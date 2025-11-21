@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>关于我</title>
+</head>
+<body>
+  <nav>
+    <a href="index.html">首页</a> | <a href="post.html">文章详情</a> | <a href="about.html">关于我</a>
+  </nav>
+  <h1>关于博主</h1>
+  <div id="userInfo"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const supabase = supabase.createClient(
+      "https://pzmlldwgtszvzynsuwzq.supabase.co",
+      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB6bWxsZHdndHN6dnp5bnN1d3pxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM2Mzg2MTIsImV4cCI6MjA3OTIxNDYxMn0.WecjokFYpWXKXfQQnWsR58TUYtRm628pP-JnZsiFeI8"
+    );
+
+    async function loadUser() {
+      const { data } = await supabase.from("users").select("name, bio").single();
+      document.getElementById("userInfo").innerHTML = `<h3>${data.name}</h3><p>${data.bio}</p>`;
+    }
+
+    window.onload = loadUser;
+  </script>
+</body>
+</html>
